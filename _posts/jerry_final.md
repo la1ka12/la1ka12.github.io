@@ -1,7 +1,7 @@
 ---
-title: "HTB Jerry"
+title: "HTB_Jerry"
 date: 2026-12-06 10:00:00 +0900
-categories: [HTB, Writeup]
+categories: [HTB, Report]
 tags: [windows, tomcat, war, rce]
 toc: true
 ---

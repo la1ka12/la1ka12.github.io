@@ -301,9 +301,9 @@ nibbler@Nibbles:/home/nibbler$ cat user.txt
 cat user.txt
 <user flag 값>
 ```
-
+ 
 #### 권한 상승 (Privilege Escalation)
-
+ 
 ```
 #sudo -l 실행 및 결과
 nibbler@Nibbles:/home/nibbler$ sudo -l

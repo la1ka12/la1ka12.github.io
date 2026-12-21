@@ -106,11 +106,11 @@ Host script results:
 | 139  | open  | netbios-ssn  | Microsoft Windows netbios-ssn |
 | 445  | open  | microsoft-ds | Windows 7 Professional 7601   |
 
-| 항목            | 값                                                   |
-| ------------- | --------------------------------------------------- |
-| OS            | Windows 7 Professional 7601 Service Pack 1 (NT 6.1) |
-| Computer name | haris-PC                                            |
-| Workgroup     | WORKGROUP\x00                                       |
+| 항목 | 값 |
+| --- | --- |
+| OS | Windows 7 Professional 7601 Service Pack 1 (NT 6.1) |
+| Computer name | haris-PC |
+| Workgroup | WORKGROUP |
 > 분석: 스캔 결과, 대상 시스템이 Windows 7 Professional 7601 SP1(NT 6.1)이며 컴퓨터 이름(HARIS-PC)과 Workgroup(WORKGROUP) 정보도 함께 확인할 수 있었다.
 > 대상 OS는 2009년 출시된 운영체제로, 현재 공식 지원이 종료된 상태이며 지원이 종료된 OS는 이후 발견되는 취약점에 대한 보안 패치를 받을 수 없으므로, 공개 취약점 조사의 대상으로 선정했다.
 > 또한 smb-security-mode 및 smb2-security-mode 스크립트 결과, SMBv2의 message signing은 "enabled but not required"로 서명이 강제되지 않는 상태였으며, SMBv1의 경우 "disabled"로 서명 기능 자체가 꺼져 있음을 확인하였다. 

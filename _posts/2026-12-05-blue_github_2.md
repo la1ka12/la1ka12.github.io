@@ -199,7 +199,7 @@ rpcclient를 통한 RPC 레벨 정보 열거를 시도하였으나, 사용자 �
 파일 공유를 통한 직접적인 자격증명 확보가 불발되어 SMB 서비스 자체에 알려진 공개 취약점이 존재하는지 조사하는 방향으로 전환하였다. `searchsploit windows 7 smb` 결과, `Windows 7` + `SMB` 조합에서 **EternalBlue(CVE-2017-0144, EDB-42030)** 를 확인하였다. `SMBv1` 프로토콜 구현에 존재하는 버퍼 오버플로우 취약점을 악용하여 원격 코드 실행을 가능하게 하는 취약점으로 원격 공격자가 특수하게 조작된 패킷을 전송하여 인증 없이 시스템 권한으로 임의 코드를 실행할 수 있다. 현재까지 가장 유력한 취약점으로 판단하여 침투 단계에서 이를 악용하기로 하였다.
 
 **CVE-2017-0144 (EternalBlue, MS17-010)**
-- Description: Microsoft SMBv1 서버가 특정 요청을 처리하는 과정의 버퍼 오버플로우로 인해, 원격 공격자가 조작된 패킷을 전송하여 인증 없이 임의 코드를 실행(RCE)할 수 있는 취약점이다. 커널 컨텍스트에서 실행되어 곧바로 SYSTEM 권한으로 이어진다.
+- Description: Microsoft SMBv1 서버가 특정 요청을 처리하는 과정의 버퍼 오버플로우로 인해, 원격 공격자가 조작된 패킷을 전송하여 인증 없이 임의 코드를 실행(RCE)할 수 있는 취약점이다. 커널 영역에서 실행되어 곧바로 SYSTEM 권한으로 이어진다.
 - Prerequisites: SMBv1이 활성화된 미패치(MS17-010 미적용) Windows 시스템, 445/tcp 접근 가능.
 - Reference: https://nvd.nist.gov/vuln/detail/CVE-2017-0144 , https://www.exploit-db.com/exploits/42030
 
@@ -212,7 +212,7 @@ rpcclient를 통한 RPC 레벨 정보 열거를 시도하였으나, 사용자 �
 - HARIS-PC — Windows 7 Professional 7601 SP1 (NT 6.1), SMBv1 활성 / MS17-010(KB4012212) 패치 미적용
 
 **Vulnerability Explanation:** 
-- SMBv1 구현의 버퍼 오버플로우 취약점으로, 공격자가 조작된 SMB 패킷을 전송하면 커널 컨텍스트에서 임의 코드가 실행된다. 인증이 필요 없고 실행 즉시 SYSTEM 권한이 확보된다.
+- SMBv1 구현의 버퍼 오버플로우 취약점으로, 공격자가 조작된 SMB 패킷을 전송하면 커널 영역에서 임의 코드가 실행된다. 인증이 필요 없고 실행 즉시 SYSTEM 권한이 확보된다.
 
 **Privilege Escalation Vulnerability:** 
 - 해당 없음 — Exploit 성공 시점에 이미 `NT AUTHORITY\SYSTEM` 권한의 셸이 확보되어 별도의 권한 상승 절차가 필요하지 않았다.
@@ -280,7 +280,7 @@ msf exploit(windows/smb/ms17_010_eternalblue) > run
 
 #### 권한 상승 (Privilege Escalation)
 
-별도의 권한 상승 절차는 필요하지 않았다. EternalBlue는 커널 컨텍스트에서 실행되어 Exploit 성공 시점에 이미 `NT AUTHORITY\SYSTEM` 권한이 확보되었다.
+별도의 권한 상승 절차는 필요하지 않았다. EternalBlue는 커널 영역에서 실행되어 Exploit 성공 시점에 이미 `NT AUTHORITY\SYSTEM` 권한이 확보되었다.
 
 ```
 meterpreter > sysinfo

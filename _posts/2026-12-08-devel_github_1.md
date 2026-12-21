@@ -63,6 +63,7 @@ nmap 스캔
 |---|---|---|---|
 | 21 | open | ftp | Microsoft ftpd (익명 로그인 허용) |
 | 80 | open | http | Microsoft IIS httpd 7.5 (ASP.NET) |
+
 > 분석: 21번 FTP와 80번 HTTP(IIS 7.5)만 개방되어 있다. FTP는 익명 로그인 가능 여부를, HTTP는 IIS 기본 페이지와 업로드 가능 여부를 확인했다. 특히 FTP로 업로드한 파일이 IIS 웹 루트에서 접근, 실행된다면, 웹에서 실행 가능한 확장자(.aspx)를 올려 코드 실행으로 연결할 수 있다.
 
 ### 2.2 Report – Service Enumeration

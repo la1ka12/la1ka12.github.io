@@ -71,6 +71,7 @@ http://10.129.229.101 홈페이지 접속
 | 21   | open  | ftp     | vsftpd 3.0.3                                  |
 | 22   | open  | ssh     | OpenSSh 7.4p1 Debian 10+deb9u7 (protocol 2.0) |
 | 80   | open  | http    | Apache httpd/2.4.25 (Debian)                  |
+
 >21, 22, 80번 포트가 열린 것을 확인하였다. 
 >다만 21번 FTP의 경우 익명로그인이 제한되어있음으로 80번 http 웹부터 서비스 열거를 시작하기로 했다.
 

@@ -317,7 +317,7 @@ meterpreter > cat user.txt
 
 ### 2.4 Report – House Cleaning
 
-본 침투테스트에서는 User/Root 플래그 확보를 목표로 하였으며, 추가적인 지속성(persistence) 확보나 횡적 이동(lateral movement), 신규 계정 생성은 수행하지 않았다. SYSTEM 권한으로 대상 시스템의 OS 버전(`sysinfo`)과 플래그 위치를 확인하고 종료하였으며, 추가적인 공격 표면은 탐색하지 않았다.
+별도의 house cleaning 절차는 수행하지 않았다. 
 
 ---
 

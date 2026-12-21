@@ -76,6 +76,7 @@ PORT      STATE SERVICE
 49156/tcp open  unknown
 49157/tcp open  unknown    
 ```
+
 ```
 #정밀 스캔 결과
 PORT    STATE SERVICE      VERSION

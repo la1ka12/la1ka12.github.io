@@ -134,6 +134,7 @@ server-status           [Status: 403, Size: 302, Words: 22, Lines: 12, Duration:
 | 110  | open  | pop3?   |                                               |
 | 119  | open  | nntp?   |                                               |
 | 4555 | open  | rsip?   |                                               |
+
 >분석: 미확인 포트들이 다수 존재하며 서비스가 확실한 포트는 22번과 80번이다.
 >따라서 4555 포트를 nc로 확인하면서 체크해보겠다. 
 

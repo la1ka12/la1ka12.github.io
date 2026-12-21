@@ -113,6 +113,7 @@ Service detection performed. Please report any incorrect results at https://nmap
 | 22   | open  | ssh               | OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0) |
 | 139  | open  | netbios-ssn Samba | smbd 3.X - 4.X (workgroup: WORKGROUP)        |
 | 445  | open  | netbios-ssn Samba | smbd 3.0.20-Debian (workgroup: WORKGROUP)    |
+
 >스캔 결과 21, 22, 139, 445번 TCP 포트가 개방되어 있고 FTP, SSH, Samba 서비스가 실행되고 있는 것을 확인할 수 있다. 각 서비스의 버전이 모두 구버전으로, 수집한 내용을 바탕으로 알려진 취약점과 영향 범위를 확인하기로 하였다.
 
 ### 2.2 Report – Service Enumeration

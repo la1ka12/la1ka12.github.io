@@ -21,13 +21,13 @@ toc: true
 
 ## 1.0 Report – High-Level Summary
 
-대상 `10.129.156.155`(호스트명 **DC**, 도메인 **active.htb**)는 Active Directory 도메인 컨트롤러이며, **크리덴셜 없이 시작**하여 **도메인 관리자(SYSTEM) 권한까지 완전 장악**하였다. 침투는 서로 연결된 3개의 설정 오류를 체인으로 악용해 이루어졌다.
+대상 `10.129.156.155`(호스트명 **DC**, 도메인 **active.htb**)는 Active Directory 도메인 컨트롤러이며, **자격 증명 없이 시작**하여 **도메인 관리자(SYSTEM) 권한까지 완전 장악**하였다. 침투는 서로 연결된 3개의 설정 오류를 체인으로 악용해 이루어졌다.
 
-1. **익명 SMB 접근 허용** — `Replication` 공유(SYSVOL 복제본)가 인증 없이 읽기(READ) 가능했다.
+1. **익명 SMB 접근 허용** — `Replication` 공유(SYSVOL 복제본)가 인증 없이 READ 가능했다.
 2. **GPP cpassword 유출** — 공유 내 `Groups.xml`에 그룹 정책 기본설정(GPP)으로 설정된 서비스 계정 `SVC_TGS`의 암호가 저장되어 있었고, MSDN에 공개된 AES 키로 복호화되어 있기 때문에 쉽게 평문 자격 증명을 획득했다.
 3. **특권 계정의 Kerberoasting** — `Administrator` 계정에 SPN이 설정되어 있어 도메인 사용자 권한으로 TGS를 요청·크랙할 수 있었고, 약한 암호로 인해 오프라인에서 평문이 복구되었다.
 
-최종적으로 복구한 Administrator 평문 암호로 DC에 원격 접속(`psexec`)하여 `NT AUTHORITY\SYSTEM` 쉘을 획득하고 user·root 플래그를 모두 확보하였다.
+최종적으로 복구한 Administrator 평문 암호로 DC에 원격 접속(`psexec`)하여 `NT AUTHORITY\SYSTEM` 셸을 획득하고 user·root 플래그를 모두 확보하였다.
 
 ### 1.1 Report – Recommendations
 
@@ -101,7 +101,7 @@ Service Info: Host: DC; OS: Windows Server 2008 R2 SP1
 | 5722  | open  | msrpc         | Microsoft Windows RPC                                                                       |
 | 47001 | open  | http          | Microsoft HTTPAPI httpd 3.0 (SSDP/UPnP)                                                     |
 
-> 열린 포트 조합이 **88(Kerberos) + 389/3268(LDAP) + 445(SMB) + 464(kpasswd) + 53(DNS)** 로 전형적인 **Active Directory 도메인 컨트롤러(DC)** 으로 판단했다. 또한 스캔 결과에서 **도메인명 `active.htb`**과 **호스트명 `DC`**, **OS: Windows Server 2008 R2 SP1** 을 확인했다. 445번 포트 open으로 인증 없는 SMB 열거를 우선 수행하기로 했다.
+> 열린 포트 조합이 **88(Kerberos) + 389/3268(LDAP) + 445(SMB) + 464(kpasswd) + 53(DNS)** 로 전형적인 **Active Directory 도메인 컨트롤러(DC)** 로 판단했다. 또한 스캔 결과에서 **도메인명 `active.htb`**과 **호스트명 `DC`**, **OS: Windows Server 2008 R2 SP1** 을 확인했다. 445번 포트 open으로 인증 없는 SMB 열거를 우선 수행하기로 했다.
 
 ### 2.2 Report – Service Enumeration
 
